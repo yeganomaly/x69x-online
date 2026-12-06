@@ -95,6 +95,15 @@ footer{border-top:1px solid var(--line);padding:40px var(--pad);font-family:var(
 .menu-panel small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:26px}
 .menu-close{position:absolute;top:16px;right:var(--pad);font-family:var(--mono);font-size:13px}
 
+
+/* character hover motion: slow idle drift, zoom + tilt + glow on hover */
+.chapter__img{animation:charfloat 9s ease-in-out infinite alternate;transition:scale .55s cubic-bezier(.2,.75,.2,1),rotate .55s cubic-bezier(.2,.75,.2,1),filter .55s;transform-origin:50% 72%;cursor:pointer}
+ @keyframes charfloat{from{translate:0 0}to{translate:0 -8px}}
+ .chapter__img:hover{scale:1.055;rotate:-1.2deg;filter:drop-shadow(0 38px 64px rgba(0,0,0,.92)) contrast(1.08) saturate(1.04) brightness(1.05)}
+ .chapter:has(.chapter__img:hover){background:radial-gradient(ellipse at 68% 48%,rgba(200,33,46,.17),transparent 62%)}
+ .gallery figure:hover img{scale:1.07}
+@media(prefers-reduced-motion:reduce){.chapter__img{animation:none}}
+
 </style>
 </head>
 <body>
